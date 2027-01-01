@@ -38,7 +38,7 @@ jobs:
       # checkout してしまうと古い内容へ巻き戻りうるため ref を固定する。
       # releases.json は下の gh api（GH_TOKEN）で取得するので checkout の
       # 資格情報は残さない。
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
@@ -51,7 +51,7 @@ jobs:
             --jq '[.[] | select(.draft | not) | {tag_name, prerelease, published_at, assets: [.assets[] | {name, browser_download_url}]}]' \
             > site/releases.json
           echo "releases.json: $(jq length site/releases.json) entries"
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         with:
           enablement: true
       # upload-pages-artifact@v3 の中身を展開して同梱する。この composite は内部で
@@ -68,11 +68,11 @@ jobs:
             --exclude=.git \
             --exclude=.github \
             .
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: github-pages
           path: ${{ runner.temp }}/artifact.tar
           retention-days: 1
           if-no-files-found: error
       - id: deployment
-        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
