@@ -1,13 +1,25 @@
-# Dependabot: Go モジュールと GitHub Actions の依存を週次で監視し、
-# 脆弱性修正・版数更新の PR を自動作成する。Actions は SHA ピン運用のため、
-# ピンの更新もここが追従する。
+# 依存を最新に保つ PR を毎週出す。公開から 7 日たつまで提案しない（乗っ取られた版や壊れた版を取り込まないため）。
+# メジャー版は壊れやすいので 1 つずつ、それ以外は 1 つの PR にまとめる。
 version: 2
 updates:
-  - package-ecosystem: gomod
-    directory: /
-    schedule:
-      interval: weekly
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      exclude: ["github.com/imohiyoko/*"] # 自分のものは待たない
+    groups:
+      go:
+        patterns: ["*"]
+        update-types: [minor, patch]
