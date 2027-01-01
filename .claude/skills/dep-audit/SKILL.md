@@ -5,7 +5,7 @@ description: 手動ベンダリングしたサードパーティ依存（shared/
 
 # dep-audit — ベンダリング依存の棚卸し
 
-Dependabot は `go.mod` と GitHub Actions を追跡するが、**フロントに手動同梱した blob（`shared/vendor/` の JS/CSS 等）は追跡しない**。この穴を、コミット済みの台帳 `dep-audit.json`（リポジトリルート）と、このスキルで埋める。
+版をそろえる共通の表（infra-github）は `go.mod` と GitHub Actions を追跡するが、**フロントに手動同梱した blob（`shared/vendor/` の JS/CSS 等）は追跡しない**。この穴を、コミット済みの台帳 `dep-audit.json`（リポジトリルート）と、このスキルで埋める。
 
 ## dep-audit.json の形
 
@@ -65,4 +65,4 @@ Dependabot は `go.mod` と GitHub Actions を追跡するが、**フロント�
 
 新規に blob を足したら、`dep-audit.json` の `vendored` に対応エントリを追加すること。
 
-> Go モジュールは対象外（`go.sum` が整合性を、Dependabot が版・脆弱性を担保する）。ただし「公式出所・版固定・脆弱性確認」という原則は Go でも同じく守る。
+> Go モジュールは対象外（`go.sum` が整合性を、版は共通の表（infra-github）、脆弱性は Dependabot alerts が担う）。ただし「公式出所・版固定・脆弱性確認」という原則は Go でも同じく守る。
