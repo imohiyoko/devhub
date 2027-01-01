@@ -60,7 +60,7 @@ jobs:
       # App ID を env へ写す（secrets コンテキストは step の if 条件で直接参照できない）。
       TAP_APP_ID: ${{ secrets.TAP_APP_ID }}
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # full history for the changelog and tag computation
 
@@ -122,7 +122,7 @@ jobs:
           git tag -a "${next}" -m "release ${next}"
           git push origin "${next}"
 
-      - uses: jdx/mise-action@e6a8b3978addb5a52f2b4cd9d91eafa7f0ab959d # v4.2.0
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           version: ${{ env.MISE_VERSION }}
 
@@ -145,7 +145,7 @@ jobs:
       - name: Generate tap token
         id: tap_token
         if: ${{ env.TAP_APP_ID != '' }}
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ secrets.TAP_APP_ID }}
           private-key: ${{ secrets.TAP_APP_PRIVATE_KEY }}
@@ -155,7 +155,7 @@ jobs:
           # 権限も Contents:write だけに絞る（未指定だと installation の全権限を継承）。
           permission-contents: write
 
-      - uses: goreleaser/goreleaser-action@f06c13b6b1a9625abc9e6e439d9c05a8f2190e94 # v7.2.3
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           version: "v2.16.0" # 固定版で再現性を担保（従来は "~> v2"）
           args: release --clean
